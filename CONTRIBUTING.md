@@ -1,4 +1,4 @@
-# Contributing to `pyrawg`
+# Contributing
 
 Contributions are welcome, and they are greatly appreciated!
 Every little bit helps, and credit will always be given.
@@ -56,7 +56,7 @@ Please note this documentation assumes you already have `uv` and `Git` installed
    git clone git@github.com:YOUR_NAME/pyrawg.git
    ```
 
-3. Navigate into the project directory and install Just if it is not already available:
+3. Navigate into the project directory and install [`Just`](https://just.systems/) if it is not already available:
 
    ```bash
    cd pyrawg

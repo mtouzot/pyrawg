@@ -10,6 +10,11 @@ copyright = 'Maintained by <a href="https://mtouzot.com">mtouzot</a>.'
 
 nav = [
     { "Home" = "index.md" },
+    { "Development" = [
+        "development/contributing.md",
+        "development/tests.md",
+        "development/documentation.md",
+    ]},
     { "Modules" = "modules.md" },
 ]
 
@@ -77,6 +82,9 @@ link = "https://pypi.org/project/pyrawg"
 
 [project.markdown_extensions.pymdownx.arithmatex]
 generic = true
+
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
 
 [project.markdown_extensions.toc]
 permalink = true
