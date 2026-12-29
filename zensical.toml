@@ -28,6 +28,7 @@ alias = true
 paths = ["src/pyrawg"]
 
 [project.theme]
+variant = "classic"
 language = "en"
 features = [
     "announce.dismiss",
@@ -62,18 +63,23 @@ repo = "fontawesome/brands/github"
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
-primary = "white"
-accent = "deep orange"
+primary = "green"
+accent = "light green"
 toggle.icon =  "material/brightness-7"
 toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
-primary = "black"
-accent = "deep orange"
+primary = "teal"
+accent = "light green"
 toggle.icon =  "material/brightness-4"
 toggle.name = "Switch to system preference"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+toggle.icon = "material/brightness-auto"
+toggle.name = "Switch to light mode"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
