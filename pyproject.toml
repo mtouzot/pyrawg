@@ -47,6 +47,7 @@ dev = [
     { include-group = "tools" },
 ]
 docs = [
+    "mike",
     "mkdocstrings[python]>=1.0.8",
     "zensical",
 ]
@@ -82,6 +83,9 @@ addopts = [
     "-ra",
     "--cov",
 ]
+
+[tool.uv.sources]
+mike = { git = "https://github.com/squidfunk/mike.git", rev = "c6935e99fd13a3a4e752393febf08f69940e337c" }
 
 [tool.coverage.run]
 branch = true

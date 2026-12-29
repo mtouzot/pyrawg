@@ -112,6 +112,13 @@ docs-build:
 docs-test:
     {{run}} --group docs zensical build --clean --strict
 
+# Build two local versions, serve them, then delete the preview branch
+docs-versions *ARGS:
+    {{run}} --group docs mike deploy --branch mike-preview --update-aliases 0.0 latest
+    {{run}} --group docs mike deploy --branch mike-preview dev
+    {{run}} --group docs mike set-default --branch mike-preview latest
+    trap 'git branch -D mike-preview' EXIT; trap 'exit 0' INT; {{run}} --group docs mike serve --branch mike-preview "$@"
+
 # Build a fresh source distribution and wheel
 build: clean-build
     uv build --python={{python}}

@@ -30,13 +30,28 @@ or errors, run:
 just docs-test
 ```
 
-## Deployment
+To preview the version selector, run:
 
-The documentation is automatically built and deployed to GitHub Pages
-whenever a new GitHub release is published, following a successful
-publication of the package to PyPI.
+```bash
+just docs-versions
+```
 
-The deployment is handled by the [`deploy-docs`](https://github.com/mtouzot/pyrawg/blob/5a4cd8fd8571bc8a0654b9ceecf2d95324f41b10521840250c488354f748ac95/.github/workflows/on-release-main.yml#L30) job located in the [`release-main`](https://github.com/mtouzot/pyrawg/blob/main/.github/workflows/on-release-main.yml)
-GitHub Actions workflow.
+This serves two local preview versions at
+[http://localhost:8000](http://localhost:8000), without live reloading.
+Press `Ctrl+C` to stop the server and delete the preview branch.
 
-To create a new release, please visit [`Releasing a new version`](new_release.md) page.
+## Versioning and deployment
+
+The documentation is versioned with [mike](https://github.com/squidfunk/mike)
+and published to GitHub Pages from the `gh-pages` branch.
+
+| Trigger                  | Published version           | Workflow |
+|--------------------------|-----------------------------|----------|
+| GitHub release published | `X.Y.Z`, aliased as `latest`  | [`on-release-main.yml`](https://github.com/mtouzot/pyrawg/blob/main/.github/workflows/on-release-main.yml) |
+| Push to `dev`            | `dev`                       | [`on-dev-push.yml`](https://github.com/mtouzot/pyrawg/blob/main/.github/workflows/on-dev-push.yml) |
+
+Release documentation is deployed only after the package has been
+successfully published to PyPI. The site root redirects to `latest`,
+or to `dev` as long as no release exists.
+
+To create a new release, see [Releasing a new version](new_release.md).

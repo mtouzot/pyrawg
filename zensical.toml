@@ -18,6 +18,11 @@ nav = [
     { "Modules" = "modules.md" },
 ]
 
+[project.extra.version]
+provider = "mike"
+default = "latest"
+alias = true
+
 [project.plugins.mkdocstrings.handlers.python]
 paths = ["src/pyrawg"]
 
@@ -43,7 +48,6 @@ features = [
     "navigation.tracking",
     "search.highlight",
 ]
-
 
 [project.theme.icon]
 previous = "fontawesome/solid/angle-left"
